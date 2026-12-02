@@ -8,6 +8,9 @@ import os
 
 LINE = "Your waddle turns heads, your tuxedo never wrinkles — now give your drink the same treatment with ice so clear, your reflection will ask for its autograph."
 
+if not 1 <= len(LINE) <= 199:
+    raise SystemExit("line must be 1-199 characters")
+
 out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w", encoding="utf-8", newline="") as f:
